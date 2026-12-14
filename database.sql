@@ -65,3 +65,9 @@ values ('CMD001', 'Food delivery', 120.00, 'delivered', '2026-01-05', 1),
 ('CMD028', 'Perfume delivery', 350.00, 'delivered', '2026-09-03', 4),
 ('CMD029', 'Desk delivery', 750.00, 'pending', '2026-09-12', 5),
 ('CMD030', 'Headphones delivery', 280.00, 'delivered', '2026-09-20', 6);
+
+
+
+update deliveries
+set amount = 110.00
+where order_reference = "CMD001";
