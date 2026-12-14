@@ -71,3 +71,42 @@ values ('CMD001', 'Food delivery', 120.00, 'delivered', '2026-01-05', 1),
 update deliveries
 set amount = 110.00
 where order_reference = "CMD001";
+
+delete from deliveries
+where order_reference = "CMD002";
+
+select * from deliveries
+where status = "pending";
+
+select * from deliveries
+where status = "delivered";
+
+select * from deliveries
+where amount > 500;
+
+select * from deliveries
+where delivery_date between "2026-01-05" and "2026-09-20";
+
+select * from deliveries
+where courier_id = 3;
+
+select * from deliveries
+where description like 'b%';
+
+select * from deliveries
+where description like "%y";
+
+select * from deliveries
+where description like "%headphones%";
+
+select * from deliveries
+order by amount asc;
+
+select * from deliveries
+order by amount desc limit 5;
+
+select * from deliveries
+order by delivery_date desc limit 10;
+
+
+
