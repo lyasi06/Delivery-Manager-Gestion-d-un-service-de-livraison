@@ -1,11 +1,7 @@
-create table deliveries(
-    id int auto_increment primary key,
-    order_reference varchar(50) not null,
-    description text not null,
-    amount decimal(10,2) not null check ( amount > 0 ),
-    status enum('pending', 'delivered') not null,
-    delivery_date date not null,
-    courier_id int not null,
-
-    foreign key (courier_id) references couriers(id)
-)
+insert into couriers (name, phone, vehicle_type, description)
+values ("zakaria", "0669977728", "motorcycle", "Experienced courier"),
+       ("nidal", "0772905261", "car", "fast delivery"),
+       ("jawad", "0644751343", "car", "city delivery"),
+       ("mohemed", "0688725681", "motorcycle", "Relieble courier"),
+       ("Omar", "0645678901", "car", "Professional courier"),
+       ("Salma", "0667890123", "car", "Delivery specialist")
