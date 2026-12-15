@@ -6,23 +6,22 @@ create table couriers(
     phone varchar(20) not null,
     vehicle_type enum('motorcycle', 'car') not null,
     description text
-)
+);
 
 create table deliveries(
     id int auto_increment primary key,
     name varchar(100) unique not null,
     phone varchar(20) not null,
     vehicle_type enum('motorcycle', 'car') not null,
-    description text
+    description text,
     order_reference varchar(50) not null,
-    description text not null,
     amount decimal(10,2) not null check ( amount > 0 ),
     status enum('pending', 'delivered') not null,
     delivery_date date not null,
     courier_id int not null,
 
     foreign key (courier_id) references couriers(id)
-)
+);
 select * from couriers
 insert into couriers (name, phone, vehicle_type, description)
 values ("zakaria", "0669977728", "motorcycle", "Experienced courier"),
@@ -107,6 +106,32 @@ order by amount desc limit 5;
 
 select * from deliveries
 order by delivery_date desc limit 10;
+
+select sum(amount) from deliveries;
+
+select sum(amount) from deliveries
+where status = "delivered";
+
+select sum(amount) from deliveries
+where status = "pending";
+
+select count(*) from deliveries;
+
+select avg(amount) from deliveries;
+
+select max(amount) from deliveries;
+
+select min(amount) from deliveries;
+
+select sum(amount) from deliveries
+where status = "delivered"
+group by month(delivery_date);
+
+select count(*) from deliveries
+where status = "delivered"
+group by month(delivery_date);
+
+
 
 
 
