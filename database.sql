@@ -131,7 +131,37 @@ select count(*) from deliveries
 where status = "delivered"
 group by month(delivery_date);
 
+#bonus
+
+select deliveries.id, deliveries.order_reference, couriers.name from deliveries
+inner join couriers on deliveries.courier_id = couriers.id;
 
 
 
+select couriers.name, count(deliveries.id) from couriers
+left join deliveries on couriers.id = deliveries.courier_id
+group by couriers.id, couriers.name;
+
+select couriers.name from couriers
+left join deliveries d on couriers.id = d.courier_id
+where d.id is null;
+
+
+select couriers.name, sum(d.amount) from couriers
+left join deliveries d on couriers.id = d.courier_id
+group by (couriers.name);
+
+select couriers.name, count(d.id) from couriers
+left join deliveries d on couriers.id = d.courier_id
+group by (couriers.name);
+
+select couriers.name,sum(deliveries.amount) from deliveries
+left join couriers on deliveries.courier_id = couriers.id
+group by couriers.name
+having sum(deliveries.amount) > 5000;
+
+select sum(deliveries.amount), month(deliveries.delivery_date) from deliveries
+group by month(delivery_date)
+order by sum(deliveries.amount) desc
+limit 1;
 
