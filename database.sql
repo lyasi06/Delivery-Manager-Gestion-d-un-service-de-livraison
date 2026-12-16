@@ -165,3 +165,7 @@ group by month(delivery_date)
 order by sum(deliveries.amount) desc
 limit 1;
 
+select * from deliveries
+where amount > (
+    select avg(amount) from deliveries
+    );
