@@ -365,8 +365,5 @@ SELECT COUNT(*) FROM deliveries;
 
 **Remarque :** après la suppression de CMD002, il reste 29 livraisons si les trente insertions ont été exécutées une seule fois. Il faut ajouter une livraison de remplacement pour conserver au moins 30 livraisons dans la base finale.
 
-
-**Remarque :** après la suppression de CMD002, il reste 29 livraisons si les trente insertions ont été exécutées une seule fois. Il faut ajouter une livraison de remplacement pour conserver au moins 30 livraisons dans la base finale.
-
 ## Auteur:
 Abderrahmane lyasi;
