@@ -173,3 +173,5 @@ where amount > (
 select sum(amount), month(delivery_date) from deliveries
 where month(delivery_date) in (1, 2)
 group by month(delivery_date);
+
+show databases;
